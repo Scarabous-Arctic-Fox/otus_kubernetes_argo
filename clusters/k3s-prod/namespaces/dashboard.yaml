@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dashboard
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Scarabous-Arctic-Fox/otus-kubernetes-project.git
+    targetRevision: dev
+    path: apps/dashboard
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: dashboard
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

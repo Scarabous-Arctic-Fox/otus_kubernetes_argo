@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root-app
+  namespace: argocd
+spec:
+  destination:
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    repoURL: https://github.com/Scarabous-Arctic-Fox/otus-kubernetes-project.git
+    targetRevision: dev
+    path: clusters/k3s-prod
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: monitoring
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Scarabous-Arctic-Fox/otus-kubernetes-project.git
+    targetRevision: dev
+    path: apps/monitoring
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
